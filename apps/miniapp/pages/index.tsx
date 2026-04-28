@@ -8,6 +8,7 @@ import { api } from '../src/api/client';
 import { colors, font, radius, spacing } from '../src/design/tokens';
 import { useWalletStore } from '../src/stores/walletStore';
 import { toss } from '../src/toss';
+import { claimBonus } from '../src/hooks/useBonusPoints';
 
 export default function HomeScreen() {
   const nav = useNavigation();
@@ -24,6 +25,7 @@ export default function HomeScreen() {
         await api.verifyIap(p).catch(() => {});
       }
     });
+    claimBonus('attendance').catch(() => {});
   }, []);
 
   const themesList = Object.values(THEMES);

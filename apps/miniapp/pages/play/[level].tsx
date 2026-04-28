@@ -15,7 +15,10 @@ import { useGameStore } from '../../src/stores/gameStore';
 import { useGameLoop } from '../../src/hooks/useGameLoop';
 import { toss } from '../../src/toss';
 import { api } from '../../src/api/client';
+import { claimBonus } from '../../src/hooks/useBonusPoints';
 import { colors, spacing } from '../../src/design/tokens';
+
+const MILESTONE_LEVELS = new Set([10, 30, 60, 100]);
 
 export default function PlayScreen() {
   const route = useRoute();
@@ -59,6 +62,8 @@ export default function PlayScreen() {
         .catch(() => {
           /* offline — store will retry from a queue (TODO) */
         });
+      claimBonus('first_clear').catch(() => {});
+      if (MILESTONE_LEVELS.has(state.level)) claimBonus('milestone', state.level).catch(() => {});
     }
   }, [state?.status]);
 
